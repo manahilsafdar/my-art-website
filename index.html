@@ -1,0 +1,242 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="Explore original paintings and fine art collections by Manahil Safdar.">
+
+  <meta name="author" content="Manahil Safdar">
+
+  <title>Manahil Safdar | Fine Art Portfolio</title>
+
+  <link rel="stylesheet" href="./style.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+  <nav class="navbar">
+    <a href="#home" class="logo">MANAHIL SAFDAR</a>
+
+    <button class="menu-toggle" id="menuToggle"
+      aria-label="Open navigation"
+      aria-expanded="false"
+      aria-controls="navLinks">
+      ☰
+    </button>
+
+    <div class="nav-links" id="navLinks">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#gallery">Artworks</a>
+    </div>
+  </nav>
+
+  <!-- HOMEPAGE -->
+  <header class="hero" id="home">
+    <div class="hero-content">
+      <p class="eyebrow">WELCOME TO MY ART WORLD</p>
+
+      <h1>Art &amp; Expression</h1>
+
+      <p class="hero-subtitle">
+        Exploring beauty through creativity
+      </p>
+
+      <a href="#gallery" class="hero-button">
+        EXPLORE MY ARTWORK
+      </a>
+    </div>
+  </header>
+
+  <!-- ABOUT SECTION -->
+  <section class="about section" id="about">
+
+    <div class="section-label">A LITTLE ABOUT ME</div>
+
+    <h2>About the Artist</h2>
+
+    <div class="about-content">
+
+      <div class="about-image">
+        <img
+          src="./images/Large homepage image/Untitled design.jpg"
+          alt="Manahil Safdar artist portrait"
+          loading="lazy">
+      </div>
+
+      <div class="about-text">
+        <h3>Art is my language.</h3>
+
+        <p>
+          Manahil Safdar is a self-taught artist based in the United States, with roots in Pakistan. She has a love for turning imagination, emotions, and nature into art.
+        </p>
+
+        <p>
+          Her paintings capture the aesthetics of nature, the emotions behind every brushstroke, and bring imagination to life through colors and textures.
+        </p>
+
+        <a href="#gallery" class="text-link">
+          DISCOVER MY COLLECTION →
+        </a>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- GALLERY SECTION -->
+  <section class="gallery-section section" id="gallery">
+
+    <div class="section-label">MY CREATIVE COLLECTION</div>
+
+    <h2>Selected Artworks</h2>
+
+    <p class="section-description">
+      A collection of my original artistic creations.
+    </p>
+
+    <!-- FILTER BUTTONS -->
+    <div class="filters">
+
+      <button class="filter-btn" data-filter="Figurative">
+        Figurative
+      </button>
+
+      <button class="filter-btn" data-filter="Landscape">
+        Landscapes
+      </button>
+
+      <button class="filter-btn" data-filter="Seascape">
+        Seascapes
+      </button>
+
+    </div>
+
+    <!-- ARTWORK GRID -->
+    <div class="artwork-grid">
+
+      <!-- SEASCAPE -->
+      <article class="artwork-card" data-category="Seascape">
+
+        <button class="artwork-image" type="button"
+          data-full="./images/Seascape images/IMG_0329.jpg.jpg"
+          data-title="Seascapes"
+          aria-label="View Seascapes artwork">
+
+          <img
+            src="./images/Seascape images/IMG_0329.jpg.jpg"
+            alt="Original seascape artwork by Manahil Safdar"
+            loading="lazy">
+
+          <span class="view-overlay">VIEW ARTWORK</span>
+        </button>
+
+        <h3>Seascapes</h3>
+
+      </article>
+
+      <!-- FIGURATIVE -->
+      <article class="artwork-card" data-category="Figurative">
+
+        <button class="artwork-image" type="button"
+          data-full="./images/Figurative images/Vintage20Portrait20with20Brass20Picture20Light.jpg"
+          data-title="Figurative"
+          aria-label="View Figurative artwork">
+
+          <img
+            src="./images/Figurative images/Vintage20Portrait20with20Brass20Picture20Light.jpg"
+            alt="Figurative artwork by Manahil Safdar"
+            loading="lazy">
+
+          <span class="view-overlay">VIEW ARTWORK</span>
+        </button>
+
+        <h3>Figurative</h3>
+
+      </article>
+
+      <!-- LANDSCAPE -->
+      <article class="artwork-card" data-category="Landscape">
+
+        <button class="artwork-image" type="button"
+          data-full="./images/Landscape images/LAND 1.jpg"
+          data-title="Landscape"
+          aria-label="View Landscape artwork">
+
+          <img
+            src="./images/Landscape images/LAND 1.jpg"
+            alt="Landscape artwork by Manahil Safdar"
+            loading="lazy">
+
+          <span class="view-overlay">VIEW ARTWORK</span>
+        </button>
+
+        <h3>Landscape</h3>
+
+      </article>
+
+    </div>
+
+  </section>
+
+  <!-- INSTAGRAM -->
+  <section class="social-section section">
+
+    <div class="social-links">
+      <a href="https://www.instagram.com/manahils.art/"
+        target="_blank"
+        rel="noopener noreferrer">
+        FOLLOW ME ON INSTAGRAM
+      </a>
+    </div>
+
+  </section>
+
+  <!-- IMAGE VIEWER -->
+  <div class="lightbox" id="lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Artwork preview"
+    hidden>
+
+    <button class="lightbox-close" id="lightboxClose"
+      type="button"
+      aria-label="Close preview">
+      ×
+    </button>
+
+    <img id="lightboxImage" src="" alt="Artwork preview">
+
+    <h3 id="lightboxTitle"></h3>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+
+    <a href="#home" class="footer-logo">MANAHIL SAFDAR</a>
+
+    <p>© 2026 MANAHIL SAFDAR. ALL RIGHTS RESERVED.</p>
+
+    <a href="https://www.instagram.com/manahils.art/"
+      target="_blank"
+      rel="noopener noreferrer">
+      INSTAGRAM
+    </a>
+
+    <a href="#home">BACK TO TOP ↑</a>
+
+  </footer>
+
+  <script src="./script.js"></script>
+
+</body>
+</html>
