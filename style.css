@@ -1,4 +1,4 @@
-
+```css
 /* GENERAL SETTINGS */
 
 * {
@@ -107,7 +107,7 @@ a:focus-visible {
 
   background:
     linear-gradient(rgba(0,0,0,.32), rgba(0,0,0,.32)),
-    url("./images/hero.jpg") center/cover no-repeat;
+    url("./WhatsApp%20Image%202026-12-27%20at%209.50.41%20PM.jpg") center/cover no-repeat;
 
   color: white;
 }
@@ -587,3 +587,4 @@ footer a {
   }
 
 }
+```
