@@ -1,4 +1,4 @@
-
+```javascript
 document.addEventListener("DOMContentLoaded", () => {
 
   // MOBILE NAVIGATION
@@ -9,28 +9,35 @@ document.addEventListener("DOMContentLoaded", () => {
   if (menuToggle && navLinks) {
 
     menuToggle.addEventListener("click", () => {
+
       const isOpen = navLinks.classList.toggle("open");
 
       menuToggle.setAttribute("aria-expanded", String(isOpen));
+
       menuToggle.setAttribute(
         "aria-label",
         isOpen ? "Close navigation" : "Open navigation"
       );
 
       menuToggle.textContent = isOpen ? "×" : "☰";
+
     });
 
-    // CLOSE MOBILE MENU AFTER CLICK
+    // CLOSE MENU AFTER CLICKING A LINK
 
     navLinks.querySelectorAll("a").forEach(link => {
+
       link.addEventListener("click", () => {
+
         navLinks.classList.remove("open");
 
         menuToggle.setAttribute("aria-expanded", "false");
         menuToggle.setAttribute("aria-label", "Open navigation");
 
         menuToggle.textContent = "☰";
+
       });
+
     });
 
   }
@@ -55,7 +62,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       button.classList.add("active");
 
-      // FILTER ARTWORKS
+      // FILTER ARTWORK CARDS
 
       artworkCards.forEach(card => {
 
@@ -72,7 +79,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
 
-  // ARTWORK IMAGE PREVIEW
+  // ARTWORK LIGHTBOX
 
   const lightbox = document.getElementById("lightbox");
   const lightboxImage = document.getElementById("lightboxImage");
@@ -82,6 +89,8 @@ document.addEventListener("DOMContentLoaded", () => {
   if (lightbox && lightboxImage && lightboxTitle && lightboxClose) {
 
     let previousFocus = null;
+
+    // OPEN IMAGE PREVIEW
 
     document.querySelectorAll(".artwork-image").forEach(button => {
 
@@ -97,9 +106,12 @@ document.addEventListener("DOMContentLoaded", () => {
         previousFocus = button;
 
         lightboxImage.src = imagePath;
-        lightboxTitle.textContent = button.dataset.title || "Artwork";
+
+        lightboxTitle.textContent =
+          button.dataset.title || "Artwork";
 
         lightbox.hidden = false;
+
         document.body.style.overflow = "hidden";
 
         lightboxClose.focus();
@@ -120,12 +132,17 @@ document.addEventListener("DOMContentLoaded", () => {
       document.body.style.overflow = "";
 
       if (previousFocus) {
+
         previousFocus.focus();
+
         previousFocus = null;
+
       }
 
     }
 
+
+    // CLOSE BUTTON
 
     lightboxClose.addEventListener("click", closeLightbox);
 
@@ -135,7 +152,9 @@ document.addEventListener("DOMContentLoaded", () => {
     lightbox.addEventListener("click", event => {
 
       if (event.target === lightbox) {
+
         closeLightbox();
+
       }
 
     });
@@ -146,28 +165,42 @@ document.addEventListener("DOMContentLoaded", () => {
     document.addEventListener("keydown", event => {
 
       if (event.key === "Escape" && !lightbox.hidden) {
+
         closeLightbox();
+
       }
 
     });
 
-    // HANDLE LIGHTBOX IMAGE ERRORS
+
+    // LIGHTBOX IMAGE ERROR
 
     lightboxImage.addEventListener("error", () => {
-      console.error("Could not load artwork preview:", lightboxImage.src);
+
+      console.error(
+        "Could not load artwork preview:",
+        lightboxImage.src
+      );
+
     });
 
   }
 
 
-  // IMAGE ERROR CHECKING
+  // CHECK ALL IMAGE ERRORS
 
   document.querySelectorAll("img").forEach(image => {
 
     image.addEventListener("error", () => {
+
       console.error("Image failed to load:", image.src);
+
     });
 
   });
 
+
+  console.log("Manahil Safdar website loaded successfully.");
+
 });
+```
