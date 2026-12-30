@@ -1,123 +1,92 @@
-```javascript
-document.addEventListener("DOMContentLoaded", () => {
+
+document.addEventListener("DOMContentLoaded", function () {
 
   // MOBILE NAVIGATION
   const menuToggle = document.getElementById("menuToggle");
   const navLinks = document.getElementById("navLinks");
 
   if (menuToggle && navLinks) {
-    menuToggle.addEventListener("click", () => {
-      const isOpen = navLinks.classList.toggle("open");
+    menuToggle.addEventListener("click", function () {
+      navLinks.classList.toggle("open");
 
-      menuToggle.setAttribute("aria-expanded", String(isOpen));
-      menuToggle.setAttribute(
-        "aria-label",
-        isOpen ? "Close navigation" : "Open navigation"
-      );
-
+      const isOpen = navLinks.classList.contains("open");
+      menuToggle.setAttribute("aria-expanded", isOpen);
       menuToggle.textContent = isOpen ? "×" : "☰";
     });
 
-    navLinks.querySelectorAll("a").forEach(link => {
-      link.addEventListener("click", () => {
+    navLinks.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () {
         navLinks.classList.remove("open");
-
         menuToggle.setAttribute("aria-expanded", "false");
-        menuToggle.setAttribute("aria-label", "Open navigation");
-
         menuToggle.textContent = "☰";
       });
     });
   }
 
-  // ARTWORK CATEGORY FILTER
+  // GALLERY FILTERS
   const filterButtons = document.querySelectorAll(".filter-btn");
-  const artworkCards = document.querySelectorAll(".artwork-card");
+  const artCards = document.querySelectorAll(".art-card");
 
-  filterButtons.forEach(button => {
-    button.addEventListener("click", () => {
-      const category = button.dataset.filter;
+  filterButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      const selectedFilter = button.dataset.filter;
 
-      filterButtons.forEach(btn => {
-        btn.classList.remove("active");
+      filterButtons.forEach(function (item) {
+        item.classList.remove("active");
       });
 
       button.classList.add("active");
 
-      artworkCards.forEach(card => {
-        card.hidden = !(
-          category === "all" ||
-          card.dataset.category === category
-        );
+      artCards.forEach(function (card) {
+        const category = card.dataset.category;
+
+        card.style.display =
+          selectedFilter === "all" || category === selectedFilter
+            ? ""
+            : "none";
       });
     });
   });
 
-  // ARTWORK LIGHTBOX
+  // IMAGE LIGHTBOX
   const lightbox = document.getElementById("lightbox");
   const lightboxImage = document.getElementById("lightboxImage");
-  const lightboxTitle = document.getElementById("lightboxTitle");
   const lightboxClose = document.getElementById("lightboxClose");
+  const galleryImages = document.querySelectorAll(".gallery-image");
 
-  if (
-    lightbox &&
-    lightboxImage &&
-    lightboxTitle &&
-    lightboxClose
-  ) {
-    let previousFocus = null;
+  function closeLightbox() {
+    lightbox.classList.remove("show");
+    lightbox.setAttribute("aria-hidden", "true");
+    lightboxImage.src = "";
+    document.body.style.overflow = "";
+  }
 
-    document.querySelectorAll(".artwork-image").forEach(button => {
-      button.addEventListener("click", () => {
-        const imagePath = button.dataset.full;
-
-        if (!imagePath) return;
-
-        previousFocus = button;
-
-        lightboxImage.src = imagePath;
-        lightboxTitle.textContent =
-          button.dataset.title || "Artwork";
-
-        lightbox.hidden = false;
-        document.body.style.overflow = "hidden";
-
-        lightboxClose.focus();
-      });
+  galleryImages.forEach(function (image) {
+    image.addEventListener("click", function () {
+      lightboxImage.src = image.src;
+      lightboxImage.alt = image.alt;
+      lightbox.classList.add("show");
+      lightbox.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
     });
+  });
 
-    function closeLightbox() {
-      lightbox.hidden = true;
-      lightboxImage.src = "";
-      document.body.style.overflow = "";
-
-      if (previousFocus) {
-        previousFocus.focus();
-        previousFocus = null;
-      }
-    }
-
+  if (lightboxClose) {
     lightboxClose.addEventListener("click", closeLightbox);
+  }
 
-    lightbox.addEventListener("click", event => {
+  if (lightbox) {
+    lightbox.addEventListener("click", function (event) {
       if (event.target === lightbox) {
-        closeLightbox();
-      }
-    });
-
-    document.addEventListener("keydown", event => {
-      if (event.key === "Escape" && !lightbox.hidden) {
         closeLightbox();
       }
     });
   }
 
-  // CHECK FOR MISSING IMAGES
-  document.querySelectorAll("img").forEach(image => {
-    image.addEventListener("error", () => {
-      console.error("Image failed to load:", image.src);
-    });
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && lightbox.classList.contains("show")) {
+      closeLightbox();
+    }
   });
 
 });
-```
