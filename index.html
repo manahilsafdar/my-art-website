@@ -1,140 +1,127 @@
-```html
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Explore original paintings and fine art by Manahil Safdar.">
-  <meta name="author" content="Manahil Safdar">
-  <title>Manahil Safdar | Fine Art Portfolio</title>
+  <meta name="description" content="The art portfolio of Manahil Safdar.">
+  <title>Manahil Safdar | Art Portfolio</title>
   <link rel="stylesheet" href="./style.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
 </head>
 <body>
 
   <nav class="navbar">
-    <a href="#home" class="logo">MANAHIL SAFDAR</a>
+    <a class="logo" href="#home">MANAHIL SAFDAR</a>
 
-    <button class="menu-toggle" id="menuToggle" type="button"
-      aria-label="Open navigation" aria-expanded="false" aria-controls="navLinks">☰</button>
+    <button class="menu-toggle" id="menuToggle"
+      aria-label="Open navigation" aria-expanded="false">
+      ☰
+    </button>
 
     <div class="nav-links" id="navLinks">
       <a href="#home">Home</a>
       <a href="#about">About</a>
-      <a href="#gallery">Artworks</a>
+      <a href="#gallery">Artwork</a>
+      <a href="#contact">Contact</a>
     </div>
   </nav>
 
-  <header class="hero" id="home" aria-label="Manahil Safdar art portfolio"></header>
+  <header class="hero" id="home">
+    <div class="hero-content">
+      <p class="hero-eyebrow">ART PORTFOLIO</p>
+      <h1>MANAHIL SAFDAR</h1>
+    </div>
+  </header>
 
   <main>
-
-    <section class="about section" id="about">
+    <section class="section about-section" id="about">
       <h2>About the Artist</h2>
 
       <div class="about-content">
         <div class="about-image">
-          <img src="./Untitled%20design.jpg"
-            alt="Manahil Safdar artist portrait" loading="lazy">
+          <img
+            src="./images/Large%20homepage%20image/Untitled%20design.jpg"
+            alt="Artwork by Manahil Safdar"
+          >
         </div>
 
         <div class="about-text">
-          <h3>Art is my language.</h3>
-
+          <h3>Art Is My Language</h3>
           <p>
-            Manahil Safdar is a self-taught artist based in the United States,
-            with roots in Pakistan. She has a love for turning imagination,
-            emotions, and nature into art.
+            Every artwork tells a story. Through colours, details and
+            creativity, I express the beauty I see around me.
           </p>
-
           <p>
-            Her paintings capture the aesthetics of nature, the emotions
-            behind every brushstroke, and bring imagination to life through
-            colors and textures.
+            Welcome to my creative space. I hope you enjoy exploring my artwork.
           </p>
         </div>
       </div>
     </section>
 
-    <section class="gallery-section section" id="gallery">
+    <section class="section gallery-section" id="gallery">
       <h2>Selected Artworks</h2>
 
-      <div class="filters" aria-label="Filter artworks">
-        <button class="filter-btn active" type="button" data-filter="all">All</button>
-        <button class="filter-btn" type="button" data-filter="Figurative">Figurative</button>
-        <button class="filter-btn" type="button" data-filter="Landscape">Landscape</button>
-        <button class="filter-btn" type="button" data-filter="Seascape">Seascape</button>
+      <div class="filter-buttons">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="figurative">Figurative</button>
+        <button class="filter-btn" data-filter="landscape">Landscape</button>
+        <button class="filter-btn" data-filter="seascape">Seascape</button>
       </div>
 
-      <div class="artwork-grid">
+      <div class="gallery-grid">
+        <div class="art-card" data-category="figurative">
+          <img
+            src="./images/Figurative%20images/Vintage20Portrait20with20Brass20Picture20Light.jpg"
+            alt="Figurative artwork"
+            class="gallery-image"
+          >
+          <p>Figurative</p>
+        </div>
 
-        <article class="artwork-card" data-category="Seascape">
-          <button class="artwork-image" type="button"
-            data-full="./IMG_0329.jpg.jpg"
-            data-title="Seascapes" aria-label="Open Seascapes artwork">
-            <img src="./IMG_0329.jpg.jpg"
-              alt="Original seascape artwork by Manahil Safdar" loading="lazy">
-          </button>
-          <h3>Seascapes</h3>
-        </article>
+        <div class="art-card" data-category="landscape">
+          <img
+            src="./images/Landscape%20images/LAND%201.jpg"
+            alt="Landscape artwork"
+            class="gallery-image"
+          >
+          <p>Landscape</p>
+        </div>
 
-        <article class="artwork-card" data-category="Figurative">
-          <button class="artwork-image" type="button"
-            data-full="./Vintage20Portrait20with20Brass20Picture20Light.jpg"
-            data-title="Figurative" aria-label="Open Figurative artwork">
-            <img src="./Vintage20Portrait20with20Brass20Picture20Light.jpg"
-              alt="Figurative artwork by Manahil Safdar" loading="lazy">
-          </button>
-          <h3>Figurative</h3>
-        </article>
-
-        <article class="artwork-card" data-category="Landscape">
-          <button class="artwork-image" type="button"
-            data-full="./LAND%201.jpg"
-            data-title="Landscape" aria-label="Open Landscape artwork">
-            <img src="./LAND%201.jpg"
-              alt="Landscape artwork by Manahil Safdar" loading="lazy">
-          </button>
-          <h3>Landscape</h3>
-        </article>
-
+        <div class="art-card" data-category="seascape">
+          <img
+            src="./images/Seascape%20images/IMG_0329.jpg.jpg"
+            alt="Seascape artwork"
+            class="gallery-image"
+          >
+          <p>Seascape</p>
+        </div>
       </div>
     </section>
 
-    <section class="social-section section">
-      <a class="instagram-link"
+    <section class="contact-section" id="contact">
+      <h2>Contact</h2>
+      <p>Explore more of my artwork on Instagram.</p>
+      <a
+        class="instagram-link"
         href="https://www.instagram.com/manahils.art/"
-        target="_blank" rel="noopener noreferrer">
-        FOLLOW ME ON INSTAGRAM
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Visit Instagram
       </a>
     </section>
-
   </main>
 
-  <div class="lightbox" id="lightbox" role="dialog"
-    aria-modal="true" aria-label="Artwork preview" hidden>
-
-    <button class="lightbox-close" id="lightboxClose"
-      type="button" aria-label="Close preview">×</button>
-
-    <img id="lightboxImage" src="" alt="Artwork preview">
-    <h3 id="lightboxTitle"></h3>
-  </div>
-
   <footer>
-    <a href="#home" class="footer-logo">MANAHIL SAFDAR</a>
-
-    <p>© 2026 MANAHIL SAFDAR. ALL RIGHTS RESERVED.</p>
-
-    <a href="https://www.instagram.com/manahils.art/"
-      target="_blank" rel="noopener noreferrer">INSTAGRAM</a>
-
-    <a href="#home">BACK TO TOP ↑</a>
+    <p>© 2026 Manahil Safdar. All Rights Reserved.</p>
   </footer>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox-close" id="lightboxClose"
+      aria-label="Close image">×</button>
+    <img src="" alt="Enlarged artwork" id="lightboxImage">
+  </div>
 
   <script src="./script.js"></script>
 </body>
 </html>
-```
