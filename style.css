@@ -119,11 +119,13 @@ body {
 }
 
 .about-image img {
+
   width: 100%;
   height: 100%;
   display: block;
   object-fit: cover;
-  object-position: center 50%;
+  object-position: center bottom;
+}
 }
 
 .about-text h3 {
@@ -353,7 +355,7 @@ footer {
 
   .about-image img {
     object-fit: cover;
-    object-position: center 50%;
+    object-position: center bottom;
   }
 
   .about-text h3 {
