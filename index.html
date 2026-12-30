@@ -4,19 +4,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="The art portfolio of Manahil Safdar.">
+  <meta name="description" content="Manahil Safdar Art Portfolio">
   <title>Manahil Safdar | Art Portfolio</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
 
   <nav class="navbar">
-    <a class="logo" href="#home">MANAHIL SAFDAR</a>
-
-    <button class="menu-toggle" id="menuToggle"
-      aria-label="Open navigation" aria-expanded="false">
-      ☰
-    </button>
+    <a href="#home" class="logo">MANAHIL SAFDAR</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
 
     <div class="nav-links" id="navLinks">
       <a href="#home">Home</a>
@@ -28,7 +24,7 @@
 
   <header class="hero" id="home">
     <div class="hero-content">
-      <p class="hero-eyebrow">ART PORTFOLIO</p>
+      <p>ART PORTFOLIO</p>
       <h1>MANAHIL SAFDAR</h1>
     </div>
   </header>
@@ -39,10 +35,7 @@
 
       <div class="about-content">
         <div class="about-image">
-          <img
-            src="./images/Large%20homepage%20image/Untitled%20design.jpg"
-            alt="Artwork by Manahil Safdar"
-          >
+          <img src="./Untitled%20design.jpg" alt="Manahil Safdar artwork">
         </div>
 
         <div class="about-text">
@@ -69,46 +62,34 @@
       </div>
 
       <div class="gallery-grid">
+
         <div class="art-card" data-category="figurative">
-          <img
-            src="./images/Figurative%20images/Vintage20Portrait20with20Brass20Picture20Light.jpg"
-            alt="Figurative artwork"
-            class="gallery-image"
-          >
+          <img src="./Vintage20Portrait20with20Brass20Picture20Light.jpg"
+               alt="Figurative artwork" class="gallery-image">
           <p>Figurative</p>
         </div>
 
         <div class="art-card" data-category="landscape">
-          <img
-            src="./images/Landscape%20images/LAND%201.jpg"
-            alt="Landscape artwork"
-            class="gallery-image"
-          >
+          <img src="./LAND%201.jpg"
+               alt="Landscape artwork" class="gallery-image">
           <p>Landscape</p>
         </div>
 
         <div class="art-card" data-category="seascape">
-          <img
-            src="./images/Seascape%20images/IMG_0329.jpg.jpg"
-            alt="Seascape artwork"
-            class="gallery-image"
-          >
+          <img src="./IMG_0329.jpg.jpg"
+               alt="Seascape artwork" class="gallery-image">
           <p>Seascape</p>
         </div>
+
       </div>
     </section>
 
     <section class="contact-section" id="contact">
       <h2>Contact</h2>
       <p>Explore more of my artwork on Instagram.</p>
-      <a
-        class="instagram-link"
-        href="https://www.instagram.com/manahils.art/"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Visit Instagram
-      </a>
+      <a href="https://www.instagram.com/manahils.art/"
+         target="_blank" rel="noopener noreferrer"
+         class="instagram-link">Visit Instagram</a>
     </section>
   </main>
 
@@ -116,10 +97,9 @@
     <p>© 2026 Manahil Safdar. All Rights Reserved.</p>
   </footer>
 
-  <div class="lightbox" id="lightbox" aria-hidden="true">
-    <button class="lightbox-close" id="lightboxClose"
-      aria-label="Close image">×</button>
-    <img src="" alt="Enlarged artwork" id="lightboxImage">
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightboxClose">×</button>
+    <img src="" alt="Artwork enlarged" id="lightboxImage">
   </div>
 
   <script src="./script.js"></script>
